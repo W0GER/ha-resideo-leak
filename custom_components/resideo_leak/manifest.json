@@ -1,6 +1,10 @@
 {
   "domain": "resideo_leak",
   "name": "Resideo Leak Detectors",
+  "categories": [
+    "water",
+    "security_safety"
+  ],
   "codeowners": [
     "@W0GER"
   ],
