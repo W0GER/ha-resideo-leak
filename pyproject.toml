@@ -1,6 +1,9 @@
 [project]
 name = "ha-resideo-leak"
-version = "0.1.1"
+# Placeholder: this is not a published package. The integration's version lives
+# in custom_components/resideo_leak/manifest.json (bumped by release-please).
+# Keeping this fixed stops releases from making uv.lock stale.
+version = "0.0.0"
 description = "Home Assistant custom integration for Resideo / Honeywell Home L1 water leak detectors"
 requires-python = ">=3.14.2"
 license = "MIT"
