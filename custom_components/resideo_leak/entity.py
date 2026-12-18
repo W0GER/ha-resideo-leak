@@ -40,6 +40,7 @@ class ResideoLeakEntity(CoordinatorEntity[ResideoLeakCoordinator]):
             manufacturer=MANUFACTURER,
             model=MODEL,
             sw_version=detector.firmware,
+            serial_number=format_serial_number(detector.mac),
         )
 
     @property
@@ -54,6 +55,13 @@ class ResideoLeakEntity(CoordinatorEntity[ResideoLeakCoordinator]):
         if not super().available or detector is None:
             return False
         return detector.online or not self.requires_online
+
+
+def format_serial_number(mac: str | None) -> str | None:
+    """Return the MAC address as an uppercase, colon-separated serial number."""
+    if not mac:
+        return None
+    return dr.format_mac(mac).upper()
 
 
 def async_add_new_device_entities(

@@ -71,6 +71,8 @@ async def test_setup_creates_entities(
     assert device.model == "L1 WiFi Water Leak and Freeze Detector"
     assert device.name == "Basement"
     assert device.sw_version == "1.2.3"
+    # deviceMac "00D02D000001" is reported as the serial number.
+    assert device.serial_number == "00:D0:2D:00:00:01"
 
     # Basement: dry, 20.5 °C, 45 %, battery 90 %.
     assert _state(hass, "binary_sensor.basement_water_leak") == STATE_OFF
@@ -445,3 +447,27 @@ async def test_unload(
 def _response(method: str, url: Any, status: int, body: Any) -> Any:
     """Build a mock response for side_effect handlers."""
     return AiohttpClientMockResponse(method, url, status=status, json=body)
+
+
+async def test_serial_number_absent_without_mac(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """No MAC in the API response leaves the serial number unset."""
+    basement = load_fixture("detector_basement.json")
+    del basement["deviceMac"]
+    mock_api(
+        aioclient_mock,
+        details={
+            BASEMENT_ID: basement,
+            GARAGE_ID: load_fixture("detector_garage.json"),
+        },
+    )
+    await setup_integration(hass, mock_config_entry)
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, BASEMENT_ID), mock_config_entry.entry_id
+    )
+    assert device is not None
+    assert device.serial_number is None

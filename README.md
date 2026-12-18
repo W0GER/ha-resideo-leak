@@ -26,6 +26,10 @@ entities are **unavailable**, because an offline detector can return junk
 readings. Connectivity stays available. If an API poll fails, every entity goes
 unavailable until the next successful poll.
 
+Each detector's device page in Home Assistant shows its MAC address as the
+serial number, when the API reports one. HomeKit Bridge doesn't read device
+serial numbers, so HomeKit still shows the entity ID there.
+
 Detectors added to your account show up on the next poll, with no restart. A
 detector that disappears from the account is removed after 3 consecutive polls
 without it. You can also delete it by hand from its device page.
