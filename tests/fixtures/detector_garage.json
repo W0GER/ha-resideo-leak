@@ -1,0 +1,17 @@
+{
+  "firmwareVer": "1.2.3",
+  "waterPresent": true,
+  "currentSensorReadings": {"time": "2026-12-18T10:05:00", "temperature": 3.0, "humidity": 60},
+  "currentAlarms": [{"type": "LowTemperature", "created": "2026-12-18T09:00:00"}],
+  "lastCheckin": "2026-12-18T10:05:00",
+  "batteryRemaining": 10,
+  "isRegistered": true,
+  "hasDeviceCheckedIn": true,
+  "isDeviceOffline": false,
+  "wifiSignalStrength": -70,
+  "deviceMac": "00D02D000002",
+  "deviceClass": "LeakDetector",
+  "deviceType": "Water Leak Detector",
+  "deviceID": "bbbbbbbb-1111-2222-3333-444444444444",
+  "userDefinedDeviceName": "Garage"
+}

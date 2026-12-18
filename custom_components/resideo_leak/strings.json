@@ -1,0 +1,59 @@
+{
+  "application_credentials": {
+    "description": "Create an app at the [Honeywell Home developer portal]({developer_dashboard_url}) and set its **Callback URL** to `{redirect_url}`. Enter the app's **Consumer Key** as the Client ID and its **Consumer Secret** as the Client Secret."
+  },
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "[%key:common::config_flow::title::oauth2_pick_implementation%]"
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "The Resideo integration needs you to sign in to your Resideo account again."
+      }
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+      "already_in_progress": "[%key:common::config_flow::abort::already_in_progress%]",
+      "oauth_error": "[%key:common::config_flow::abort::oauth2_error%]",
+      "oauth_failed": "[%key:common::config_flow::abort::oauth2_failed%]",
+      "oauth_timeout": "[%key:common::config_flow::abort::oauth2_timeout%]",
+      "oauth_implementation_unavailable": "[%key:common::config_flow::abort::oauth2_implementation_unavailable%]",
+      "oauth_unauthorized": "[%key:common::config_flow::abort::oauth2_unauthorized%]",
+      "missing_configuration": "[%key:common::config_flow::abort::oauth2_missing_configuration%]",
+      "missing_credentials": "[%key:common::config_flow::abort::oauth2_missing_credentials%]",
+      "authorize_url_timeout": "[%key:common::config_flow::abort::oauth2_authorize_url_timeout%]",
+      "no_url_available": "[%key:common::config_flow::abort::oauth2_no_url_available%]",
+      "user_rejected_authorize": "[%key:common::config_flow::abort::oauth2_user_rejected_authorize%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "wrong_account": "You signed in with a different application credential than the one this entry uses."
+    },
+    "create_entry": {
+      "default": "[%key:common::config_flow::create_entry::authenticated%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Resideo leak detector options",
+        "data": {
+          "scan_interval": "Polling interval (minutes)",
+          "freeze_threshold": "Freeze risk threshold (°F)"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll the Resideo cloud. Each poll makes 1 + (number of detectors) requests. The API is rate limited, so avoid going below 5 minutes.",
+          "freeze_threshold": "The freeze risk sensor turns on at or below this temperature."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "leak": { "name": "Water leak" },
+      "freeze_risk": { "name": "Freeze risk" }
+    },
+    "sensor": {
+      "wifi_signal": { "name": "Wi-Fi signal" }
+    }
+  }
+}

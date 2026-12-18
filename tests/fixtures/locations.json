@@ -1,0 +1,43 @@
+[
+  {
+    "locationID": 123456,
+    "name": "Home",
+    "streetAddress": "1 Example St",
+    "city": "Exampleville",
+    "zipcode": "00000",
+    "devices": [
+      {
+        "deviceClass": "Thermostat",
+        "deviceType": "Thermostat",
+        "deviceID": "LCC-00D02DB89E33",
+        "userDefinedDeviceName": "Hallway"
+      },
+      {
+        "waterPresent": false,
+        "currentSensorReadings": {"time": "2026-12-18T10:00:00", "temperature": 20.5, "humidity": 45},
+        "currentAlarms": [],
+        "batteryRemaining": 90,
+        "isRegistered": true,
+        "hasDeviceCheckedIn": true,
+        "isDeviceOffline": false,
+        "deviceClass": "LeakDetector",
+        "deviceType": "Water Leak Detector",
+        "deviceID": "aaaaaaaa-1111-2222-3333-444444444444",
+        "userDefinedDeviceName": "Basement"
+      },
+      {
+        "waterPresent": false,
+        "currentSensorReadings": {"time": "2026-12-18T10:00:00", "temperature": 3.0, "humidity": 60},
+        "currentAlarms": [],
+        "batteryRemaining": 10,
+        "isRegistered": true,
+        "hasDeviceCheckedIn": true,
+        "isDeviceOffline": false,
+        "deviceClass": "LeakDetector",
+        "deviceType": "Water Leak Detector",
+        "deviceID": "bbbbbbbb-1111-2222-3333-444444444444",
+        "userDefinedDeviceName": "Garage"
+      }
+    ]
+  }
+]

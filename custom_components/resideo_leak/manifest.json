@@ -1,0 +1,13 @@
+{
+  "domain": "resideo_leak",
+  "name": "Resideo Leak Detectors",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["application_credentials"],
+  "documentation": "https://github.com/w0ger/ha-resideo-leak",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/w0ger/ha-resideo-leak/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
