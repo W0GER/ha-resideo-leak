@@ -18,6 +18,7 @@ from custom_components.resideo_leak.api import (
     _parse_retry_after,
     is_leak_detector,
 )
+from custom_components.resideo_leak.entity import format_serial_number
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -149,3 +150,19 @@ async def test_client_errors(
         await client.async_get_locations()
     if isinstance(exc_info.value, ResideoRateLimitError):
         assert exc_info.value.retry_after == 60.0
+
+
+@pytest.mark.parametrize(
+    ("mac", "expected"),
+    [
+        ("00D02D000001", "00:D0:2D:00:00:01"),
+        ("00:d0:2d:00:00:01", "00:D0:2D:00:00:01"),
+        ("00-D0-2D-00-00-01", "00:D0:2D:00:00:01"),
+        ("odd", "ODD"),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_format_serial_number(mac: str | None, expected: str | None) -> None:
+    """MAC addresses are normalized for the serial number."""
+    assert format_serial_number(mac) == expected
