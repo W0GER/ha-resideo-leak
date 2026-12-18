@@ -141,13 +141,29 @@ address and address fields are redacted.
 ## Development
 
 ```bash
-uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python -r <(echo "pytest-homeassistant-custom-component==0.13.375"; echo ruff)
-.venv/bin/ruff check . && .venv/bin/ruff format --check .
-.venv/bin/pytest
+uv sync --group dev
+uv run ruff check . && uv run ruff format --check .
+uv run pytest
 # After editing strings.json:
-.venv/bin/python scripts/gen_translations.py
+uv run python scripts/gen_translations.py
 ```
+
+CI runs lint, tests, hassfest and HACS validation on every PR and push to `main`.
+
+### Commits and releases
+
+This repo uses [Conventional Commits](https://www.conventionalcommits.org/).
+PRs are squash-merged, and the PR title (checked by CI) becomes the commit message:
+
+- `fix: …` → patch release
+- `feat: …` → patch release while below 1.0.0, minor release afterwards
+- `feat!: …` or a `BREAKING CHANGE:` footer → minor release while below 1.0.0, major release afterwards
+- `chore:`, `docs:`, `test:`, `ci:`, `refactor:` → no release
+
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open.
+That PR bumps `manifest.json`, `pyproject.toml` and `version.txt`, and updates `CHANGELOG.md`.
+Merging it tags `vX.Y.Z` and publishes the GitHub release that HACS picks up.
+Never edit versions by hand.
 
 ## License
 
