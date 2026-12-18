@@ -1,6 +1,6 @@
 [project]
 name = "ha-resideo-leak"
-version = "0.1.0"
+version = "0.1.1"
 description = "Home Assistant custom integration for Resideo / Honeywell Home L1 water leak detectors"
 requires-python = ">=3.14.2"
 license = "MIT"
