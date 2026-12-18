@@ -1,12 +1,21 @@
 # Resideo Leak Detectors for Home Assistant
 
+[![Release](https://img.shields.io/github/v/release/W0GER/ha-resideo-leak)](https://github.com/W0GER/ha-resideo-leak/releases/latest)
+[![CI](https://github.com/W0GER/ha-resideo-leak/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/W0GER/ha-resideo-leak/actions/workflows/ci.yml)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.10.4%2B-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-add%20from%20link-41BDF5)](#2-install-the-integration)
+[![License: MIT](https://img.shields.io/github/license/W0GER/ha-resideo-leak)](LICENSE)
+
 A custom integration for **Resideo / Honeywell Home WiFi Water Leak and Freeze
 Detectors (L1)**. It talks to the official Honeywell Home developer API using
 OAuth2 and Home Assistant's built-in Application Credentials. No Homebridge or
 other bridge is needed.
 
-> Status: MVP, tested against mocked API responses only. Please report real-world
-> response differences (see [Diagnostics](#diagnostics)).
+> **Status:** early release. It runs on two real L1 detectors: temperature,
+> humidity, battery and connectivity report correctly. The leak and freeze-risk
+> alerts are covered by automated tests but haven't yet been triggered by real
+> water or cold. Please report anything that looks wrong, with a
+> [diagnostics](#diagnostics) download.
 
 ## Entities (per detector)
 
@@ -60,14 +69,36 @@ without it. You can also delete it by hand from its device page.
 
 ### 2. Install the integration
 
-**HACS (custom repository):** HACS → ⋮ → *Custom repositories*. Add this
-repository's URL with the category *Integration*, then install **Resideo Leak
-Detectors**.
+**Marketplace (Home Assistant 2026.11 and newer):**
+
+1. Go to **Settings → Marketplace** and select **Add from link** in the upper-right
+   corner.
+2. Under **GitHub link**, enter `https://github.com/W0GER/ha-resideo-leak` (or
+   `W0GER/ha-resideo-leak`) and select **Add**. If you're asked for a **Type**,
+   choose **Integration** and select **Add** again.
+
+   Adding a repository from a link needs a GitHub connection. If you haven't
+   connected GitHub yet, the Marketplace walks you through a GitHub device
+   sign-in.
+3. Open the repository's page, select **Install**, check the version and
+   confirm.
+4. Restart Home Assistant. A repair under **Settings → System → Repairs**
+   reminds you and can restart for you.
+
+The integration has been submitted to the Marketplace catalog
+([hacs/default#16707](https://github.com/hacs/default/pull/16707)). Once it's
+listed, you can find it by searching the Marketplace instead of adding the link.
+
+**HACS (Home Assistant 2026.10):** HACS → ⋮ → *Custom repositories*. Add this
+repository's URL with the category *Integration*, install **Resideo Leak
+Detectors**, then restart Home Assistant.
 
 **Manual:** copy `custom_components/resideo_leak/` into
-`/config/custom_components/`.
+`/config/custom_components/`, then restart Home Assistant.
 
-Restart Home Assistant.
+**Updates:** the Marketplace checks repositories added from a link for new
+releases every 48 hours. A new release shows up in **Settings** like other
+updates; restart Home Assistant after updating.
 
 ### 3. Add Application Credentials
 
@@ -166,7 +197,7 @@ PRs are squash-merged, and the PR title (checked by CI) becomes the commit messa
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR open.
 That PR bumps `manifest.json` and `version.txt`, and updates `CHANGELOG.md`.
-Merging it tags `vX.Y.Z` and publishes the GitHub release that HACS picks up.
+Merging it tags `vX.Y.Z` and publishes the GitHub release that the Marketplace picks up.
 Never edit versions by hand.
 
 ## License
