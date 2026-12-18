@@ -165,7 +165,7 @@ PRs are squash-merged, and the PR title (checked by CI) becomes the commit messa
 - `chore:`, `docs:`, `test:`, `ci:`, `refactor:` → no release
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR open.
-That PR bumps `manifest.json`, `pyproject.toml` and `version.txt`, and updates `CHANGELOG.md`.
+That PR bumps `manifest.json` and `version.txt`, and updates `CHANGELOG.md`.
 Merging it tags `vX.Y.Z` and publishes the GitHub release that HACS picks up.
 Never edit versions by hand.
 

@@ -10,11 +10,6 @@
           "type": "json",
           "path": "custom_components/resideo_leak/manifest.json",
           "jsonpath": "$.version"
-        },
-        {
-          "type": "toml",
-          "path": "pyproject.toml",
-          "jsonpath": "$.project.version"
         }
       ]
     }
