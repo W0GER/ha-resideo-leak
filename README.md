@@ -1,12 +1,21 @@
 # Resideo Leak Detectors for Home Assistant
 
+[![Release](https://img.shields.io/github/v/release/W0GER/ha-resideo-leak)](https://github.com/W0GER/ha-resideo-leak/releases/latest)
+[![CI](https://github.com/W0GER/ha-resideo-leak/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/W0GER/ha-resideo-leak/actions/workflows/ci.yml)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.10.4%2B-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-add%20from%20link-41BDF5)](#2-install-the-integration)
+[![License: MIT](https://img.shields.io/github/license/W0GER/ha-resideo-leak)](LICENSE)
+
 A custom integration for **Resideo / Honeywell Home WiFi Water Leak and Freeze
 Detectors (L1)**. It talks to the official Honeywell Home developer API using
 OAuth2 and Home Assistant's built-in Application Credentials. No Homebridge or
 other bridge is needed.
 
-> Status: MVP, tested against mocked API responses only. Please report real-world
-> response differences (see [Diagnostics](#diagnostics)).
+> **Status:** early release. It runs on two real L1 detectors: temperature,
+> humidity, battery and connectivity report correctly. The leak and freeze-risk
+> alerts are covered by automated tests but haven't yet been triggered by real
+> water or cold. Please report anything that looks wrong, with a
+> [diagnostics](#diagnostics) download.
 
 ## Entities (per detector)
 
